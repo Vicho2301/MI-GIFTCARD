@@ -8,14 +8,16 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      place-items: center;
-      /* Imagen de fondo con una capa oscura para resaltar la tarjeta */
+      /* Celular: foto arriba y tarjeta abajo, para no tapar las caras */
+      place-items: end center;
+      background-color: #0f1a14;
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)),
-        url('IMG_2026.jpeg');
-      background-size: cover;
-      background-position: center;
+        linear-gradient(to bottom, rgba(15, 26, 20, 0) 50vh, #0f1a14 75vh),
+        url('fondo.jpg');
+      background-size: 100% 100%, auto 75vh;
+      background-position: center, 86% top;
       background-repeat: no-repeat;
       font-family: system-ui, -apple-system, sans-serif;
       padding: 24px;
@@ -24,9 +26,8 @@
       width: 100%;
       max-width: 460px;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(6px);
       border-radius: 20px;
-      padding: 28px;
+      padding: 20px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       animation: popIn 0.35s ease-out;
@@ -39,22 +40,20 @@
       font-size: 0.85rem;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .banner {
       width: 100%;
-      aspect-ratio: 16 / 9;
       border-radius: 14px;
-      /* Degradado rojo */
       background: linear-gradient(135deg, #ef4444, #991b1b);
       display: grid;
       place-items: center;
       color: #ffffff;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 24px 16px;
+      margin-bottom: 14px;
     }
     .banner h1 {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       line-height: 1.25;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -63,6 +62,19 @@
       color: #334155;
       font-size: 0.98rem;
       line-height: 1.5;
+    }
+    /* Computador: foto completa y tarjeta a la izquierda */
+    @media (min-width: 900px) and (orientation: landscape) {
+      body {
+        place-items: center start;
+        background-image: url('fondo.jpg');
+        background-size: cover;
+        background-position: center;
+        padding: 4vw;
+      }
+      .card { max-width: 38vw; padding: 28px; }
+      .banner { padding: 48px 20px; }
+      .banner h1 { font-size: 1.5rem; }
     }
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.94); }
